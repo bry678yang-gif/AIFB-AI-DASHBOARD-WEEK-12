@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="id" data-type="software" data-radius="soft">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="page-type" content="software"><meta name="site-kind" content="software">
+<title>Ulasan Kafe Surabaya, dibaca AI</title>
+<meta name="description" content="Tempel review Google Maps dari kafe di Surabaya dan dapatkan keunggulan serta kekurangannya.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E☕%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f5f2ea;--surface:#fffdf8;--ink:#1c1b18;--muted:#6b675d;--line:#e2ddd0;--accent:#0e6b4f;--accent-ink:#fff;--bad:#b4401f;--good:#0e6b4f;--r:12px;
+--f:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--fh:"Bricolage Grotesque","Inter",system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#141310;--surface:#1d1c18;--ink:#f1eee6;--muted:#a29d90;--line:#322f28;--accent:#4fc79c;--accent-ink:#0b1f17;--bad:#f08a64;--good:#4fc79c}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+header{padding:48px 0 28px;animation:in .7s cubic-bezier(.2,.7,.2,1) both}
+header h1{font:700 clamp(32px,5vw,56px)/1.05 var(--fh);letter-spacing:-.02em;margin:0 0 14px;max-width:16ch}
+header p{margin:0;max-width:56ch;color:var(--muted);font-size:18px}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.app{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px;padding-bottom:64px;align-items:start}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.card+.card{margin-top:16px}
+h2{font:700 20px/1.2 var(--fh);margin:0 0 14px}
+label,.lb{display:block;font-size:13px;font-weight:600;margin:14px 0 6px}
+input,textarea,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+input:focus,textarea:focus,select:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+textarea{resize:vertical;min-height:96px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stars{display:inline-flex;gap:2px}
+.stars button{all:unset;cursor:pointer;font-size:24px;line-height:1;color:var(--line);padding:4px 2px;transition:transform .15s}
+.stars button.on{color:#e0a100}.stars button:hover{transform:scale(1.15)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:7px 13px;font:500 14px var(--f);cursor:pointer;transition:transform .15s,background .15s}
+.chip:hover{transform:translateY(-2px)}.chip[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn{font:600 15px var(--f);background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;padding:12px 20px;cursor:pointer;transition:transform .15s,filter .15s}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn[disabled]{opacity:.5;cursor:wait}
+.rev{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--bg);margin-top:10px;transition:transform .2s}
+.rev:hover{transform:translateY(-2px)}
+.rev-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.rev p{margin:6px 0 0;font-size:14px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap}
+.x{all:unset;cursor:pointer;color:var(--muted);font-size:13px;text-decoration:underline}
+.hint{font-size:13px;color:var(--muted);margin:6px 0 0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.sticky{position:sticky;top:16px}
+.empty{color:var(--muted);text-align:center;padding:48px 16px}
+.empty b{display:block;font:700 20px var(--fh);color:var(--ink);margin-bottom:6px}
+.score{display:flex;gap:16px;align-items:center;margin-bottom:12px}
+.score .n{font:700 44px/1 var(--fh);color:var(--accent)}
+.score small{color:var(--muted)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.cols h3{font:700 15px var(--fh);margin:0 0 8px}
+.pro h3{color:var(--good)}.con h3{color:var(--bad)}
+.pt{border-left:3px solid currentColor;padding:2px 0 2px 12px;margin:0 0 12px;transition:transform .2s}
+.pt:hover{transform:translateY(-2px)}
+.pt b{display:block;color:var(--ink);font-size:15px}.pt span{display:block;color:var(--muted);font-size:14px}
+.pt em{font-style:normal;font-size:12px;color:var(--muted)}
+.meta{margin-top:6px;font-size:14px}.meta b{display:block;font-size:13px;margin-top:12px}
+.chat{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.msg{padding:10px 12px;border-radius:10px;margin-top:8px;font-size:15px;white-space:pre-wrap}
+.msg.u{background:var(--bg);margin-left:24px}.msg.a{background:color-mix(in srgb,var(--accent) 10%,var(--surface))}
+.chat form{display:flex;gap:8px;margin-top:12px}
+.err{background:color-mix(in srgb,var(--bad) 12%,var(--surface));border:1px solid var(--bad);border-radius:10px;padding:12px;font-size:14px;margin-top:12px}
+.dots span{animation:b 1s infinite;display:inline-block}.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
+@keyframes b{50%{transform:translateY(-4px)}}
+details summary{cursor:pointer;font-weight:600}
+@media(max-width:900px){.app{grid-template-columns:1fr}.sticky{position:static}.cols,.row{grid-template-columns:1fr}.btn{width:100%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Kafe Surabaya, dibaca dari ulasannya.</h1>
+  <p>Tempel satu atau banyak review Google Maps. AI merangkum keunggulan dan kekurangan kafenya, lengkap dengan bukti dari review.</p>
+</header>
+
+<main class="app">
+<section>
+  <div class="card">
+    <h2>Info kafe</h2>
+    <label for="name">Nama kafe</label><input id="name" placeholder="mis. Kopi Dekat Kampus">
+    <div class="row">
+      <div><label for="area">Lokasi / area</label><input id="area" list="areas" placeholder="Wiyung, Surabaya Barat"></div>
+      <div><label for="price">Kisaran harga per orang</label><input id="price" placeholder="Rp 100–125k"></div>
+    </div>
+    <datalist id="areas"><option>Wiyung</option><option>Gubeng</option><option>Rungkut</option><option>Darmo</option><option>Tegalsari</option><option>Gayungan</option><option>Sukolilo</option><option>Mulyorejo</option><option>Genteng</option><option>Dukuh Pakis</option><option>Lakarsantri</option></datalist>
+    <span class="lb">Rating Google Maps kafe ini</span>
+    <div class="stars" id="avg"></div>
+    <label for="avgnum">Rata-rata bintang (opsional, mis. 4.6) dan jumlah ulasan</label>
+    <div class="row"><input id="avgnum" inputmode="decimal" placeholder="4.6"><input id="cnt" inputmode="numeric" placeholder="Jumlah ulasan, mis. 320"></div>
+    <span class="lb">Poin yang ingin dinilai</span>
+    <div class="chips" id="chips"></div>
+    <label for="note">Catatan tambahan untuk AI</label>
+    <textarea id="note" style="min-height:64px" placeholder="mis. Saya mau kerja 4 jam, butuh colokan dan wifi kencang."></textarea>
+  </div>
+
+  <div class="card">
+    <h2>Review <span id="rc" style="color:var(--muted);font-weight:500;font-size:15px"></span></h2>
+    <label for="paste">Tempel review</label>
+    <textarea id="paste" placeholder="Tempel review dari Google Maps. Banyak review sekaligus? Pisahkan dengan baris berisi ---"></textarea>
+    <div class="lb" style="margin-top:12px">Bintang untuk review yang ditambahkan</div>
+    <div class="stars" id="ns"></div>
+    <p class="hint">Bintang bisa diganti per review di daftar bawah. Kalau review tertulis "5 bintang", angka itu terbaca otomatis.</p>
+    <div class="actions"><button class="btn ghost" id="add" type="button">Tambah ke daftar</button><button class="x" id="demo" type="button">Muat contoh</button></div>
+    <div id="list"></div>
+  </div>
+
+  <div class="card">
+    <details><summary>Pengaturan OpenRouter</summary>
+      <label for="key">API key</label><input id="key" type="password" placeholder="sk-or-v1-..." autocomplete="off">
+      <label for="model">Model</label><input id="model" value="openrouter/free" placeholder="openrouter/free">
+      <p class="hint">Key disimpan hanya di browser ini (localStorage) dan dikirim langsung ke openrouter.ai. Cari nama model di openrouter.ai/models.</p>
+    </details>
+    <div class="actions"><button class="btn" id="go" type="button">Analisis kafe ini</button><span class="hint" id="st"></span></div>
+  </div>
+</section>
+
+<section class="sticky"><div class="card" id="out" aria-live="polite">
+  <div class="empty"><b>Hasil analisis muncul di sini</b>Isi info kafe, tempel review, lalu tekan Analisis. Makin banyak review, makin kuat polanya.</div>
+</div></section>
+</main>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const POINTS=["Wifi","Colokan","Cocok WFH","Parkir","Musala","Toilet","Kopi","Makanan","Dessert","Harga","Pelayanan","Suasana","Tempat luas","Smoking area","AC","Ramah keluarga"];
+const S={avg:0,ns:5,reviews:[],chips:new Set(),hist:[]};
+const ls=(k,v)=>{try{return v===undefined?localStorage.getItem(k):localStorage.setItem(k,v)}catch(e){return null}};
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function stars(el,get,set){
+  const draw=()=>{el.innerHTML="";for(let i=1;i<=5;i++){const b=document.createElement("button");b.type="button";b.textContent="★";b.setAttribute("aria-label",i+" bintang");if(i<=get())b.className="on";b.onclick=()=>{set(get()===i&&el.id==="avg"?0:i);draw()};el.appendChild(b)}};
+  draw();return draw;
+}
+stars($("avg"),()=>S.avg,v=>S.avg=v);
+stars($("ns"),()=>S.ns,v=>S.ns=v);
+POINTS.forEach(p=>{const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=p;b.setAttribute("aria-pressed","false");b.onclick=()=>{S.chips.has(p)?S.chips.delete(p):S.chips.add(p);b.setAttribute("aria-pressed",S.chips.has(p))};$("chips").appendChild(b)});
+$("key").value=ls("or_key")||"";$("model").value=ls("or_model")||$("model").value;
+
+function renderList(){
+  $("rc").textContent=S.reviews.length?"("+S.reviews.length+")":"";
+  $("list").innerHTML="";
+  S.reviews.forEach((r,i)=>{
+    const d=document.createElement("div");d.className="rev";
+    d.innerHTML='<div class="rev-top"><div class="stars"></div><button class="x" type="button">Hapus</button></div><p>'+esc(r.text)+'</p>';
+    const st=d.querySelector(".stars");
+    const draw=()=>{st.innerHTML="";for(let k=1;k<=5;k++){const b=document.createElement("button");b.type="button";b.textContent="★";b.setAttribute("aria-label",k+" bintang");if(k<=r.stars)b.className="on";b.onclick=()=>{r.stars=k;draw()};st.appendChild(b)}};
+    draw();d.querySelector(".x").onclick=()=>{S.reviews.splice(i,1);renderList()};
+    $("list").appendChild(d);
+  });
+}
+$("add").onclick=()=>{
+  const raw=$("paste").value.trim();if(!raw){$("paste").focus();return}
+  raw.split(/\n\s*-{3,}\s*\n/).map(t=>t.trim()).filter(Boolean).forEach(t=>{
+    const m=t.match(/(?:^|\n)\s*(?:rating|bintang)?\s*:?\s*([1-5])\s*(?:\/\s*5|bintang|stars?)\b/i)||t.match(/^([★]{1,5})/);
+    const s=m?(m[1].length>1?m[1].length:+m[1]):S.ns;
+    S.reviews.push({stars:s,text:t});
+  });
+  $("paste").value="";renderList();
+};
+$("demo").onclick=()=>{
+  $("name").value=$("name").value||"Kafe dekat UNESA";$("area").value=$("area").value||"Surabaya Barat";$("price").value="Rp 100–125k";
+  $("paste").value="Located only 5 minutes from the UNESA so mostly the customer is students beside of regular customer. The cafe it minimalist and not only for one server so it takes more than a me to o prepare for your order. The arabica blend of columbia and brazil worth taste. And for Aren Doppio also but for me should add an extra shot will be perfect.\n\nOrder type: Dine in\nMeal type: Brunch\nPrice per person: Rp 100–125k\nFood: 5\nService: 4\nAtmosphere: 4\nNoise level: Quiet, easy to talk";
+  S.ns=5;$("add").click();
+};
+
+function context(){
+  const g=[];
+  g.push("Nama kafe: "+($("name").value||"(tidak disebut)"));
+  g.push("Lokasi: "+($("area").value||"(tidak disebut)")+", Surabaya");
+  if($("price").value)g.push("Kisaran harga: "+$("price").value);
+  if(S.avg||$("avgnum").value)g.push("Rating Google kafe: "+($("avgnum").value||S.avg)+"/5"+($("cnt").value?" dari "+$("cnt").value+" ulasan":""));
+  if(S.chips.size)g.push("Poin yang saya pedulikan: "+[...S.chips].join(", "));
+  if($("note").value)g.push("Catatan saya: "+$("note").value);
+  g.push("\nJumlah review yang saya tempel: "+S.reviews.length);
+  S.reviews.forEach((r,i)=>g.push("\n[Review "+(i+1)+" | "+r.stars+"/5 bintang]\n"+r.text));
+  return g.join("\n");
+}
+const SYS=`Kamu analis kuliner yang membaca review Google Maps kafe di Surabaya. Aturan: hanya pakai informasi dari data yang diberikan, jangan mengarang fakta. Review bisa berbahasa Indonesia, Inggris, atau campuran dengan salah ketik; pahami maksudnya. Cari pola yang muncul di banyak review dan sebutkan jumlahnya ("muncul di 3 dari 5 review"). Kalau datanya sedikit (kurang dari 3 review), katakan kesimpulannya masih lemah. Jawab dalam Bahasa Indonesia yang santai dan jelas.
+Balas HANYA JSON valid tanpa markdown dengan bentuk:
+{"ringkasan":"2-3 kalimat","skor":angka 1-10 satu desimal,"keandalan":"rendah|sedang|tinggi","alasan_keandalan":"1 kalimat","keunggulan":[{"poin":"judul pendek","bukti":"alasan dan bukti dari review","jumlah":"mis. 3 dari 5 review"}],"kekurangan":[{"poin":"...","bukti":"...","jumlah":"..."}],"cocok_untuk":["..."],"kurang_cocok_untuk":["..."],"perlu_dicek":["hal yang belum bisa disimpulkan dari review ini"]}
+Kalau pengguna memilih poin yang dipedulikan, pastikan tiap poin itu dibahas atau disebut belum ada datanya.`;
+
+async function call(messages){
+  const key=$("key").value.trim();if(!key)throw new Error("Masukkan API key OpenRouter di Pengaturan.");
+  ls("or_key",key);ls("or_model",$("model").value.trim());
+  const r=await fetch("https://openrouter.ai/api/v1/chat/completions",{method:"POST",headers:{"Authorization":"Bearer "+key,"Content-Type":"application/json","X-Title":"Analisis Review Kafe Surabaya"},body:JSON.stringify({model:$("model").value.trim(),messages,temperature:.3})});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(j.error?.message||"Permintaan gagal ("+r.status+")");
+  return j.choices?.[0]?.message?.content||"";
+}
+const list=(a,cls,t)=>'<div class="'+cls+'"><h3>'+t+'</h3>'+((a||[]).map(p=>'<div class="pt"><b>'+esc(p.poin)+'</b><span>'+esc(p.bukti)+'</span><em>'+esc(p.jumlah)+'</em></div>').join("")||'<span class="hint">Belum ada.</span>')+'</div>';
+const ul=a=>(a&&a.length)?'<ul style="margin:6px 0 0;padding-left:18px">'+a.map(x=>"<li>"+esc(x)+"</li>").join("")+"</ul>":"<span class='hint'>-</span>";
+
+function show(d){
+  $("out").innerHTML='<div class="score"><div class="n">'+esc(d.skor)+'</div><div><b>'+esc($("name").value||"Kafe ini")+'</b><br><small>Keandalan analisis: '+esc(d.keandalan)+' · '+S.reviews.length+' review</small></div></div>'
+  +'<p style="margin:0">'+esc(d.ringkasan)+'</p><p class="hint">'+esc(d.alasan_keandalan)+'</p>'
+  +'<div class="cols">'+list(d.keunggulan,"pro","Keunggulan")+list(d.kekurangan,"con","Kekurangan")+'</div>'
+  +'<div class="meta"><b>Cocok untuk</b>'+ul(d.cocok_untuk)+'<b>Kurang cocok untuk</b>'+ul(d.kurang_cocok_untuk)+'<b>Perlu dicek sendiri</b>'+ul(d.perlu_dicek)+'</div>'
+  +'<div class="chat"><div id="msgs"></div><form id="cf"><input id="q" placeholder="Tanya lanjutan, mis. cocok buat kerja malam?" aria-label="Pertanyaan lanjutan"><button class="btn" style="width:auto">Kirim</button></form></div>';
+  $("cf").onsubmit=async e=>{
+    e.preventDefault();const q=$("q").value.trim();if(!q)return;$("q").value="";
+    const add=(c,t)=>{const m=document.createElement("div");m.className="msg "+c;m.textContent=t;$("msgs").appendChild(m);return m};
+    add("u",q);const a=add("a","…");S.hist.push({role:"user",content:q+"\n(Jawab singkat dalam teks biasa, bukan JSON.)"});
+    try{const t=await call(S.hist);a.textContent=t;S.hist.push({role:"assistant",content:t})}catch(x){a.textContent=x.message;S.hist.pop()}
+  };
+}
+$("go").onclick=async()=>{
+  if(!S.reviews.length&&$("paste").value.trim())$("add").click();
+  if(!S.reviews.length){$("st").textContent="Tambahkan minimal satu review.";return}
+  const b=$("go");b.disabled=true;$("st").textContent="";
+  $("out").innerHTML='<div class="empty"><b>Membaca '+S.reviews.length+' review</b><span class="dots"><span>●</span><span>●</span><span>●</span></span></div>';
+  S.hist=[{role:"system",content:SYS},{role:"user",content:context()}];
+  try{
+    const raw=await call(S.hist);
+    const d=JSON.parse(raw.replace(/^[\s\S]*?(\{[\s\S]*\})[\s\S]*$/,"$1"));
+    S.hist.push({role:"assistant",content:raw});show(d);
+  }catch(e){$("out").innerHTML='<div class="err"><b>Gagal menganalisis.</b><br>'+esc(e.message)+'</div>'}
+  b.disabled=false;
+};
+</script>
+</body>
+</html>
